@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الاستعلام عن درجات مساق أساسيات الرسم الهندسي</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --primary: #0b5a84;
+  --bg: #f5f5f5;
+  --card-bg: #ffffff;
+  --text: #222;
+  --muted: #777;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: "Cairo", sans-serif;
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+}
+
+main {
+  max-width: 1100px;
+  margin: 30px auto;
+  padding: 0 16px;
+}
+
+.page-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.page-header h1 {
+  margin: 0 0 6px;
+  font-size: 1.4rem;
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.page-header p {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.login-wrapper {
+  display: flex;
+  justify-content: center;
+}
+
+.login-card {
+  background: var(--card-bg);
+  border-radius: 16px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  padding: 22px 18px 20px;
+  width: 100%;
+  max-width: 720px;
+  border-top: 4px solid var(--primary);
+  text-align: center;
+}
+
+.login-logo {
+  width: 240px;
+  margin-bottom: 10px;
+}
+
+form#loginForm {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+form#loginForm label {
+  text-align: right;
+  font-size: 0.85rem;
+}
+
+form#loginForm input {
+  width: 100%;
+  padding: 9px 10px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  font-size: 0.95rem;
+  direction: ltr;
+  text-align: left;
+}
+
+form#loginForm input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px rgba(11,90,132,0.08);
+}
+
+form#loginForm button {
+  margin-top: 6px;
+  padding: 9px;
+  border-radius: 999px;
+  border: none;
+  background: var(--primary);
+  color: #ffffff;
+  font-size: 0.98rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.loading {
+  display: none;
+  margin-top: 12px;
+  font-size: 0.9rem;
+  color: var(--primary);
+}
+
+.progress-bar {
+  width: 100%;
+  background: #eee;
+  border-radius: 20px;
+  overflow: hidden;
+  height: 18px;
+  margin-top: 6px;
+}
+
+.progress {
+  width: 0%;
+  height: 100%;
+  background: var(--primary);
+  animation: loading 1.4s infinite;
+}
+
+@keyframes loading {
+  0% { width: 0%; }
+  50% { width: 80%; }
+  100% { width: 0%; }
+}
+
+.result {
+  margin-top: 20px;
+  text-align: right;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 12px;
+  min-width: 600px;
+}
+
+th, td {
+  border: 1px solid #ddd;
+  padding: 8px;
+  font-size: 0.85rem;
+  text-align: center;
+  vertical-align: top;
+}
+
+th {
+  background: var(--primary);
+  color: white;
+}
+
+td.notes-column {
+  width: 240px;
+  text-align: right;
+}
+
+.notes-column ul {
+  margin: 0;
+  padding-right: 18px;
+}
+
+.notes-column li {
+  margin-bottom: 4px;
+  line-height: 1.5;
+}
+
+.error {
+  color: #b3261e;
+  font-size: 0.85rem;
+  margin-top: 10px;
+}
+</style>
+</head>
+
+<body>
+<main>
+<section class="page-header">
+  <h1>الاستعلام عن درجات مساق أساسيات الرسم الهندسي</h1>
+  <p>مدرس المساق م. أحمد ماضي.</p>
+  <p>أدخل الإيميل الجامعي والرقم الجامعي لعرض درجاتك.</p>
+</section>
+
+<section class="login-wrapper">
+  <div class="login-card">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSDExdks0DN2ryNb6OPubxAt9ctzNWz7iGCoQ&s" class="login-logo">
+
+    <form id="loginForm">
+      <label>الإيميل الجامعي</label>
+      <input type="email" id="email" placeholder="example@std.psut.edu.jo" required>
+
+      <label>الرقم الجامعي</label>
+      <input type="text" id="uid" placeholder="202XXXX" required>
+
+      <button type="submit">عرض الدرجات</button>
+    </form>
+
+    <div class="loading" id="loading">
+      جاري تحميل البيانات من النظام...
+      <div class="progress-bar">
+        <div class="progress"></div>
+      </div>
+    </div>
+
+    <div id="result" class="result"></div>
+  </div>
+</section>
+</main>
+
+<script>
+document.getElementById("loginForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  login();
+});
+
+function toEnglishNumbers(str) {
+  const arabicNumbers = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+  return str.replace(/[٠-٩]/g, d => arabicNumbers.indexOf(d));
+}
+
+async function login() {
+  let email = document.getElementById("email").value.trim().toLowerCase();
+  let uid = document.getElementById("uid").value.trim();
+  uid = toEnglishNumbers(uid);
+
+  if (!email || !uid) return;
+
+  document.getElementById("result").innerHTML = "";
+  document.getElementById("loading").style.display = "block";
+
+  // استبدل الرابط أدناه برابط الـ Web App الخاص بك من Google Apps Script
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxJTomswwoeceaQ0jGGinPCYpWHj35xAiM9Dd3unEVFc3-Y7dcOsUNJKwG8qIDEJz6-dA/exec";
+
+  try {
+    const response = await fetch(`${SCRIPT_URL}?email=${encodeURIComponent(email)}&uid=${encodeURIComponent(uid)}`);
+    const data = await response.json();
+    showData(data);
+  } catch (err) {
+    document.getElementById("loading").style.display = "none";
+    document.getElementById("result").innerHTML = "<p class='error'>حدث خطأ في الاتصال بالسيرفر، تأكد من إعدادات النشر (Anyone)</p>";
+  }
+}
+
+function showData(data) {
+  document.getElementById("loading").style.display = "none";
+
+  if (!data) {
+    document.getElementById("result").innerHTML = "<p class='error'>البيانات غير صحيحة، يرجى التأكد من الإيميل والرقم الجامعي</p>";
+    return;
+  }
+
+  let html = `
+    <h3>الطالب/ة: ${data.name}</h3>
+    <p>الشعبة: ${data.section}</p>
+    <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>التمرين</th>
+          <th>الدرجة</th>
+          <th>الخصم</th>
+          <th>بعد الخصم</th>
+          <th>الملاحظات</th>
+        </tr>
+      </thead>
+      <tbody>
+  `;
+
+  data.exercises.forEach(function(ex) {
+    let notesHTML = '';
+    if (ex.notes) {
+      const notesArray = ex.notes.split('|').map(n => n.trim()).filter(n => n !== '');
+      if (notesArray.length > 0) {
+        notesHTML = '<ul>' + notesArray.map(n => `<li>${n}</li>`).join('') + '</ul>';
+      }
+    }
+
+    html += `
+      <tr>
+        <td><strong>${ex.title}</strong></td>
+        <td>${ex.grade || '-'}</td>
+        <td>${ex.deduction || '0'}</td>
+        <td>${ex.final || '-'}</td>
+        <td class="notes-column">${notesHTML}</td>
+      </tr>
+    `;
+  });
+
+  html += "</tbody></table></div>";
+  document.getElementById("result").innerHTML = html;
+}
+</script>
+</body>
+</html>
